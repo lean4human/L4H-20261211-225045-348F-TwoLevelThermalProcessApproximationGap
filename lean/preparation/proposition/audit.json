@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The weak inequality includes a zero ground coordinate of the target. The real inverse-temperature variable represents finite temperatures in the specified positive range.",
+      "clause": "hamiltonian-and-temperature",
+      "conclusion": "These hypotheses select the systems and temperatures to which the positive separation conclusion applies.",
+      "definitions": "The finite index set has a distinguished zero level. Real exponentiation gives the unnormalized Gibbs weights relative to that level.",
+      "dependencies": "The exponential convention is given after Definition One in Section Two. Equation One in Section Three supplies the constraint on the excited weight sum.",
+      "hypotheses": "The ground energy is zero, all energies are nonnegative, the inverse temperature is strictly positive, and the excited weights sum to at most one.",
+      "nonvacuity": "In dimension three, choosing inverse temperature one and both excited energies equal to the logarithm of two attains the boundary.",
+      "quantifiers": "The natural parameter ranges over all dimensions at least three. Energies and the inverse temperature are chosen before the separation bound.",
+      "scope_and_credit": "Mazurek and Horodecki fix the Hamiltonian and temperature throughout the processes under consideration. The three-level base case is the first case in Section Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the excited weight sum is exactly one the target has zero ground mass. Its excited coordinates still have positive mass.",
+      "clause": "population-vectors",
+      "conclusion": "The two formulas define the initial vector that is transformed and the target vector to which every output distance is measured.",
+      "definitions": "The initial vector places all mass at level zero. The target puts the Gibbs weight at each excited level and the remaining mass at zero.",
+      "dependencies": "The definitions use the ground index and the finite sum of the excited weights fixed in the preceding clause.",
+      "hypotheses": "The excited weight sum is at most one. Each Gibbs weight is positive by real exponentiation.",
+      "nonvacuity": "The initial state has total mass one. The target weights and ground residue also sum to one.",
+      "quantifiers": "The two vectors are determined once the system and temperature are fixed. Their formulas apply to each coordinate on the level set.",
+      "scope_and_credit": "These are the specific vectors in Equation One of Section Three which the original authors reuse in their Section Five question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries are allowed. The identity matrix obeys all three conditions for every permitted system.",
+      "clause": "thermal-matrix",
+      "conclusion": "The three matrix conditions express nonnegativity, stochasticity on columns, and Gibbs preservation together.",
+      "definitions": "The real matrix maps a column population vector by multiplication. The fixed positive Gibbs vector is preserved by that action.",
+      "dependencies": "Definition One and its following paragraphs identify the thermal processes with exactly these stochastic Gibbs-preserving maps on diagonal populations.",
+      "hypotheses": "The weights are shared by all factors. Scaling the vector by the positive sum of its coordinates makes normalized and unnormalized preservation equivalent.",
+      "nonvacuity": "Column sums of the identity are one, and the identity preserves the Gibbs weights as well as every population vector.",
+      "quantifiers": "Every matrix used in a product is tested. Entry nonnegativity holds for each row and column, and the sum condition holds for each column.",
+      "scope_and_credit": "The matrix characterization comes from Section Two of the paper by Mazurek and Horodecki and is the model used in the later sections.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity qualifies on any pair. Equal Gibbs weights give a swap as the other endpoint in the two-level block formula.",
+      "clause": "two-level-block",
+      "conclusion": "The allowed factors range over all two-level thermal matrices, so products may use either an extreme map or a mixture in a chosen block.",
+      "definitions": "An entry whose row or column lies outside the chosen pair has the identity value. This fixes the complementary levels and sets both cross blocks to zero.",
+      "dependencies": "Equation Three supplies the two-level extremal maps, embedded with identity on the remaining levels as in Equation Twenty-Nine.",
+      "hypotheses": "Each block matrix still satisfies the thermal matrix conditions for the same Gibbs weights and level set.",
+      "nonvacuity": "At least three levels ensure that a pair of distinct indices can be chosen. The identity always supplies a qualifying matrix.",
+      "quantifiers": "For each factor there exists a pair of distinct indices, and the complement condition ranges over every pair of matrix indices.",
+      "scope_and_credit": "The factor class follows the authors’ two-level construction. The chosen pair may differ across factors while the system stays fixed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list folds to the initial state. Arbitrary finite lists realize either time-order notation by reversing the list when needed.",
+      "clause": "reachable-convex-hull",
+      "conclusion": "Every finite product output belongs to the hull, and mixtures of such outputs are included in the class over which separation is required.",
+      "definitions": "The list fold applies each matrix to the current population from the rightmost factor onward. Real convex hull adds all finite convex combinations.",
+      "dependencies": "The product model is used in the Section Five opening and the final right-column paragraph on page twelve extends the separation to convex mixtures.",
+      "hypotheses": "All list entries meet the two-level thermal predicate for the same weights. The initial state is the ground population vector fixed earlier.",
+      "nonvacuity": "The empty-list witness supplies the initial state to the sequence output set, and the convex hull contains that set.",
+      "quantifiers": "The set ranges over all finite lists, with a separate membership condition on each list entry. The conclusion ranges over their output convex hull.",
+      "scope_and_credit": "This is the original approximation problem for a specified initial state. The introduction separately asks for a general reachable-set characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coordinate differences contribute zero to the finite sum. Every individual contribution is nonnegative.",
+      "clause": "population-distance",
+      "conclusion": "The real-valued sum is the distance in the comparison to the positive threshold in the target.",
+      "definitions": "The sum consists of the absolute population difference at each level. The absolute value gives equality under reversal of the two operands.",
+      "dependencies": "The source explicitly chooses this metric on page eleven before Equation Twenty-Eight. Lean uses its full finite sum.",
+      "hypotheses": "The output and target vectors have the same finite level index set and real coordinates.",
+      "nonvacuity": "The sum is well defined for every real vector on the finite level set, including the initial and target probability vectors.",
+      "quantifiers": "The distance sums all coordinates of each output being compared with the fixed target, including the ground coordinate.",
+      "scope_and_credit": "The original paper uses statistical distance here with the absolute-sum convention specified in Section Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the asserted distance threshold is allowed. The original tolerance test also allows equality with its tolerance.",
+      "clause": "uniform-positive-separation",
+      "conclusion": "The direction is a lower bound on distances. It implies the negative answer by taking half the threshold as the positive tolerance.",
+      "definitions": "The positive witness is a real distance threshold, and the minuend order in each absolute difference leaves the metric unchanged.",
+      "dependencies": "The original question is in the opening of Section Five. The paper states the positive separation on page three and argues for it through page twelve.",
+      "hypotheses": "The reachable class contains every finite product from the stated initial vector and every finite convex mixture of their outputs.",
+      "nonvacuity": "The reachable hull contains the initial state, so the universal bound makes a genuine assertion for every admitted system.",
+      "quantifiers": "After the system, temperature and admissibility hypotheses, there exists one positive threshold for every reachable output in their convex hull.",
+      "scope_and_credit": "The original authors give the negative answer. The frozen proposition expresses it as a positive assertion for the source-review and proof direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f09683eaf57cf92f25c56c27fcbac6a5472a35a40a4aa386621c9cec7fb5a80d",
+  "repository": "lean4human/L4H-20261211-225045-348F-TwoLevelThermalProcessApproximationGap",
+  "reviewer_operation": "site-review-hK2oxP3JqgCq2m5q0rf7-ubwLnZKGceQkmYyD0FXuBc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean cover the fixed Hamiltonian and temperature, the two specified population vectors, the thermal matrix and its two-level restriction, finite products and their finite mixtures, the full coordinate distance, and the existence of a single positive bound for all such outputs. These are the ingredients of the independent Section Five question and its negative answer. The proposition does not prescribe the numerical estimate printed in the source.",
+  "source_digest": "bac2b472d0e6de1c947a8f566d15755201606048108f7f9345d7b6e9e39e7774",
+  "target_id": "proposition"
+}

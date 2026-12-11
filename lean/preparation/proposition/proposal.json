@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a Hamiltonian with $d\\ge 3$ levels indexed by $0,\\ldots,d-1$, energies $E_i\\ge 0$ and ground energy $E_0=0$. Fix a finite positive inverse temperature $\\beta$ and write $q_i=e^{-\\beta E_i}$. Assume $\\sum_{i=1}^{d-1}q_i\\le 1$.",
+      "id": "hamiltonian-and-temperature",
+      "lean_fragment": "  ∀ (extraLevels : ℕ),\n    let Level := Fin (extraLevels + 3)\n    let ground : Level := 0\n    ∀ (energy : Level → ℝ) (beta : ℝ),\n      energy ground = 0 →\n      (∀ i, 0 ≤ energy i) →\n      0 < beta →\n      let weight : Level → ℝ := fun i => Real.exp (-(beta * energy i))\n      let excitedWeight := Finset.univ.sum (fun i : Level => if i = ground then 0 else weight i)\n      excitedWeight ≤ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take the initial and target probability vectors\n$$\np=(1,0,\\ldots,0),\\qquad\nr=\\left(1-\\sum_{i=1}^{d-1}q_i,\\ q_1,\\ldots,q_{d-1}\\right).\n$$",
+      "id": "population-vectors",
+      "lean_fragment": "      let p : Level → ℝ := fun i => if i = ground then 1 else 0\n      let r : Level → ℝ := fun i => if i = ground then 1 - excitedWeight else weight i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A thermal process is a real matrix $T$ with $T_{ij}\\ge 0$, $\\sum_i T_{ij}=1$ for every $j$, and $Tq=q$. Preserving $q$ is equivalent to preserving the normalized Gibbs vector.",
+      "id": "thermal-matrix",
+      "lean_fragment": "      let isTwoLevelThermal (T : Matrix Level Level ℝ) : Prop :=\n        (∀ i j, 0 ≤ T i j) ∧\n        (∀ j, Finset.univ.sum (fun i => T i j) = 1) ∧\n        Matrix.mulVec T weight = weight ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A two-level thermal process is the identity outside a chosen two-level block, with zero entries between that block and its complement. The Hamiltonian and temperature are fixed in every factor of every product.",
+      "id": "two-level-block",
+      "lean_fragment": "      let isTwoLevelThermal (T : Matrix Level Level ℝ) : Prop :=\n        (∀ i j, 0 ≤ T i j) ∧\n        (∀ j, Finset.univ.sum (fun i => T i j) = 1) ∧\n        Matrix.mulVec T weight = weight ∧\n        ∃ a b : Level, a ≠ b ∧\n          ∀ i j, ((i ≠ a ∧ i ≠ b) ∨ (j ≠ a ∧ j ≠ b)) →\n            T i j = (if i = j then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $R$ be the convex hull of all outputs from $p$ under finite products of two-level thermal processes, with the empty product acting as the identity. The pair of levels may vary from step to step.",
+      "id": "reachable-convex-hull",
+      "lean_fragment": "      let sequenceOutputs : Set (Level → ℝ) :=\n        {x | ∃ steps : List (Matrix Level Level ℝ),\n          (∀ T ∈ steps, isTwoLevelThermal T) ∧\n          x = steps.foldr (fun T state => Matrix.mulVec T state) p}\n      ∃ delta : ℝ, 0 < delta ∧\n        ∀ x ∈ convexHull ℝ sequenceOutputs,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the distance $\\|x-r\\|_1=\\sum_{i=0}^{d-1}|x_i-r_i|$.",
+      "id": "population-distance",
+      "lean_fragment": "delta ≤ Finset.univ.sum (fun i => |r i - x i|)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Mazurek and Horodecki ask whether every $\\varepsilon>0$ admits an $x\\in R$ with $\\|x-r\\|_1\\le\\varepsilon$. Their result gives a negative answer. For each system and temperature satisfying the assumptions, there exists a $\\delta>0$ such that $\\|x-r\\|_1\\ge\\delta$ for every $x\\in R$.",
+      "id": "uniform-positive-separation",
+      "lean_fragment": "      ∃ delta : ℝ, 0 < delta ∧\n        ∀ x ∈ convexHull ℝ sequenceOutputs,\n          delta ≤ Finset.univ.sum (fun i => |r i - x i|)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-7ad57c2ce995ae9c8be0481b6f9ec14376e5847e",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asserts a positive lower bound on the distance to the specified target for every finite mixture of outputs from finite sequences. The bound may depend on the fixed Hamiltonian and temperature.",
+      "credit": "Paweł Mazurek and Michał Horodecki posed the question and presented the separation argument in Section Five of Decomposability and Convex Structure of Thermal Processes.",
+      "motivation": "The original question asks whether accepting a small error lets sequences of two-level thermal processes approximate a transition that they cannot realize exactly.",
+      "statement": "Take the initial and target probability vectors\n$$\np=(1,0,\\ldots,0),\\qquad\nr=\\left(1-\\sum_{i=1}^{d-1}q_i,\\ q_1,\\ldots,q_{d-1}\\right).\n$$\nLet $R$ be the convex hull of all outputs from $p$ under finite products of two-level thermal processes, with the empty product acting as the identity. The pair of levels may vary from step to step. Use the distance $\\|x-r\\|_1=\\sum_{i=0}^{d-1}|x_i-r_i|$.\n\nMazurek and Horodecki ask whether every $\\varepsilon>0$ admits an $x\\in R$ with $\\|x-r\\|_1\\le\\varepsilon$. Their result gives a negative answer. For each system and temperature satisfying the assumptions, there exists a $\\delta>0$ such that $\\|x-r\\|_1\\ge\\delta$ for every $x\\in R$.",
+      "title": "A positive approximation gap for two-level thermal processes"
+    },
+    "zh": {
+      "contribution": "形式化命题要求对每个满足假设的系统和温度给出统一的正距离下界。下界适用于任意长的有限两能级过程序列所产生的输出及其有限凸混合。",
+      "credit": "帕韦乌·马祖雷克和米哈乌·霍罗德茨基在《热过程的可分解性与凸结构》第五节提出这一近似问题，并在同一节给出分离论证。",
+      "motivation": "原论文给出一个两能级热过程无法精确实现的转变，并进一步询问，接受任意小的误差能否使该转变近似可达。",
+      "statement": "取初始概率向量和目标概率向量\n$$\np=(1,0,\\ldots,0),\\qquad\nr=\\left(1-\\sum_{i=1}^{d-1}q_i,\\ q_1,\\ldots,q_{d-1}\\right).\n$$\n记 $R$ 为从 $p$ 出发，经两能级热过程的任意有限乘积所得全部输出的凸包。空乘积为恒等过程，每一步可以选用不同的能级对。距离取 $\\|x-r\\|_1=\\sum_{i=0}^{d-1}|x_i-r_i|$。\n\nMazurek 与 Horodecki 问，对每个 $\\varepsilon>0$，是否都有 $x\\in R$ 使 $\\|x-r\\|_1\\le\\varepsilon$。原文给出否定答案。对每个满足假设的系统及温度，都存在 $\\delta>0$，使每个 $x\\in R$ 都满足 $\\|x-r\\|_1\\ge\\delta$。",
+      "title": "两能级热过程的正近似距离下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-225045-348F-TwoLevelThermalProcessApproximationGap",
+  "review_scope": {
+    "boundary_cases": "The excited weights may sum to one, giving zero ground population in the target. Equal excited energies are admitted by the matrix definition, and an equal-weight pair has a swap as its second extremal map. The empty product contributes the initial state.",
+    "correspondence": {
+      "conclusion": "For each system and temperature, some strictly positive distance bounds all outputs from below across the convex hull of finite sequences.",
+      "correspondence": "The source denies arbitrary precision. A missed positive tolerance gives a weak positive lower bound, and half any positive lower bound is an unattainable tolerance. The source and target use the same reachable outputs and distance.",
+      "definitions": "Section Two supplies Gibbs-preserving column-stochastic matrices. Section Three supplies the population vectors. The two-level block is the matrix form from Section Four, and Section Five uses the sum of absolute population differences.",
+      "hypotheses": "Both forms use a finite set with at least three levels, zero ground energy, a common positive finite inverse temperature, and excited Gibbs weights summing to at most one.",
+      "reviewer": "site-review-hK2oxP3JqgCq2m5q0rf7-ubwLnZKGceQkmYyD0FXuBc",
+      "scope": "The original authors isolate this approximation question in Section Five and give its negative answer there. The frozen proposition states the existence of a positive separation for that fixed transition.",
+      "source_statement": "Section Five opens by asking about every positive tolerance for the two states fixed in Section Three. It answers with a neighborhood of the target excluded from all reachable outputs."
+    },
+    "dependencies": "The proposition uses Mathlib for finite sums, real exponentiation, matrix-vector multiplication and convex hulls. The paper locates the definitions in Sections Two through Four and the separation argument in Section Five.",
+    "domains": "The energy levels are a finite zero-based set. Energies, inverse temperature, matrix entries, population coordinates, mixture coefficients and distances are real.",
+    "nonvacuity": "Three levels with both excited Gibbs weights equal to one half meet the hypotheses. The empty sequence gives a reachable point, so the quantified convex hull is nonempty.",
+    "preparer": "site-publication-7ad57c2ce995ae9c8be0481b6f9ec14376e5847e",
+    "reviewer": "site-review-hK2oxP3JqgCq2m5q0rf7-ubwLnZKGceQkmYyD0FXuBc",
+    "source_sha256": "bac2b472d0e6de1c947a8f566d15755201606048108f7f9345d7b6e9e39e7774",
+    "target_digest": "4bda9b5de7c64a1a5ac9b456bf89a586e83dfa5b51499b26703f248f18f8041f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paweł Mazurek",
+      "Michał Horodecki"
+    ],
+    "locator": "Section Five, Approximate Transformations, pages ten through twelve, for the states in Equation One of Section Three. Definition One in Section Two supplies the matrix model.",
+    "path": "README.md",
+    "prior_credit": "Paweł Mazurek and Michał Horodecki posed the approximation question and gave the separation argument in the same section.",
+    "revision": "7ad57c2ce995ae9c8be0481b6f9ec14376e5847e",
+    "sha256": "bac2b472d0e6de1c947a8f566d15755201606048108f7f9345d7b6e9e39e7774"
+  },
+  "source_digest": "bac2b472d0e6de1c947a8f566d15755201606048108f7f9345d7b6e9e39e7774",
+  "sources": {
+    "README.md": {
+      "sha256": "bac2b472d0e6de1c947a8f566d15755201606048108f7f9345d7b6e9e39e7774"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (extraLevels : ℕ),\n    let Level := Fin (extraLevels + 3)\n    let ground : Level := 0\n    ∀ (energy : Level → ℝ) (beta : ℝ),\n      energy ground = 0 →\n      (∀ i, 0 ≤ energy i) →\n      0 < beta →\n      let weight : Level → ℝ := fun i => Real.exp (-(beta * energy i))\n      let excitedWeight := Finset.univ.sum (fun i : Level => if i = ground then 0 else weight i)\n      excitedWeight ≤ 1 →\n      let p : Level → ℝ := fun i => if i = ground then 1 else 0\n      let r : Level → ℝ := fun i => if i = ground then 1 - excitedWeight else weight i\n      let isTwoLevelThermal (T : Matrix Level Level ℝ) : Prop :=\n        (∀ i j, 0 ≤ T i j) ∧\n        (∀ j, Finset.univ.sum (fun i => T i j) = 1) ∧\n        Matrix.mulVec T weight = weight ∧\n        ∃ a b : Level, a ≠ b ∧\n          ∀ i j, ((i ≠ a ∧ i ≠ b) ∨ (j ≠ a ∧ j ≠ b)) →\n            T i j = (if i = j then 1 else 0)\n      let sequenceOutputs : Set (Level → ℝ) :=\n        {x | ∃ steps : List (Matrix Level Level ℝ),\n          (∀ T ∈ steps, isTwoLevelThermal T) ∧\n          x = steps.foldr (fun T state => Matrix.mulVec T state) p}\n      ∃ delta : ℝ, 0 < delta ∧\n        ∀ x ∈ convexHull ℝ sequenceOutputs,\n          delta ≤ Finset.univ.sum (fun i => |r i - x i|)\n",
+    "state": "preparing",
+    "target_digest": "4bda9b5de7c64a1a5ac9b456bf89a586e83dfa5b51499b26703f248f18f8041f"
+  },
+  "target_id": "proposition"
+}
