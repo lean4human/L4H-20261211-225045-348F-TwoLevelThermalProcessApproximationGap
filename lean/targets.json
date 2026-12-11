@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-225045-348F-TwoLevelThermalProcessApproximationGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Take the initial and target probability vectors\n$$\np=(1,0,\\ldots,0),\\qquad\nr=\\left(1-\\sum_{i=1}^{d-1}q_i,\\ q_1,\\ldots,q_{d-1}\\right).\n$$\nLet $R$ be the convex hull of all outputs from $p$ under finite products of two-level thermal processes, with the empty product acting as the identity. The pair of levels may vary from step to step. Use the distance $\\|x-r\\|_1=\\sum_{i=0}^{d-1}|x_i-r_i|$.\n\nMazurek and Horodecki ask whether every $\\varepsilon>0$ admits an $x\\in R$ with $\\|x-r\\|_1\\le\\varepsilon$. Their result gives a negative answer. For each system and temperature satisfying the assumptions, there exists a $\\delta>0$ such that $\\|x-r\\|_1\\ge\\delta$ for every $x\\in R$.",
+          "title": "A positive approximation gap for two-level thermal processes",
+          "value": "The result shows that a specified thermal transition stays a positive distance from every finite mixture of sequences of two-level thermal processes. It rules out approximation to arbitrary precision even with arbitrarily long sequences."
+        },
+        "zh": {
+          "statement": "取初始概率向量和目标概率向量\n$$\np=(1,0,\\ldots,0),\\qquad\nr=\\left(1-\\sum_{i=1}^{d-1}q_i,\\ q_1,\\ldots,q_{d-1}\\right).\n$$\n记 $R$ 为从 $p$ 出发，经两能级热过程的任意有限乘积所得全部输出的凸包。空乘积为恒等过程，每一步可以选用不同的能级对。距离取 $\\|x-r\\|_1=\\sum_{i=0}^{d-1}|x_i-r_i|$。\n\nMazurek 与 Horodecki 问，对每个 $\\varepsilon>0$，是否都有 $x\\in R$ 使 $\\|x-r\\|_1\\le\\varepsilon$。原文给出否定答案。对每个满足假设的系统及温度，都存在 $\\delta>0$，使每个 $x\\in R$ 都满足 $\\|x-r\\|_1\\ge\\delta$。",
+          "title": "两能级热过程的正近似距离下界",
+          "value": "该结果表明，由两能级热过程的有限序列及其有限凸混合得到的状态，与指定目标态始终有正距离。即使允许任意长的有限序列，也无法任意精确地逼近该目标态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paweł Mazurek",
+          "Michał Horodecki"
+        ],
+        "locator": "Section Five, Approximate Transformations, pages ten through twelve, for the states in Equation One of Section Three. Definition One in Section Two supplies the matrix model.",
+        "path": "README.md",
+        "prior_credit": "Paweł Mazurek and Michał Horodecki posed the approximation question and gave the separation argument in the same section.",
+        "revision": "7ad57c2ce995ae9c8be0481b6f9ec14376e5847e",
+        "sha256": "bac2b472d0e6de1c947a8f566d15755201606048108f7f9345d7b6e9e39e7774"
+      },
+      "state": "preparing",
+      "target_digest": "4bda9b5de7c64a1a5ac9b456bf89a586e83dfa5b51499b26703f248f18f8041f"
+    }
+  }
 }
