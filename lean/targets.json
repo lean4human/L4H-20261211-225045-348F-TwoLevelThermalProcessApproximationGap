@@ -24,6 +24,30 @@
           "value": "该结果表明，由两能级热过程的有限序列及其有限凸混合得到的状态，与指定目标态始终有正距离。即使允许任意长的有限序列，也无法任意精确地逼近该目标态。"
         }
       },
+      "review": {
+        "boundary_cases": "The excited weights may sum to one, giving zero ground population in the target. Equal excited energies are admitted by the matrix definition, and an equal-weight pair has a swap as its second extremal map. The empty product contributes the initial state.",
+        "correspondence": {
+          "conclusion": "For each system and temperature, some strictly positive distance bounds all outputs from below across the convex hull of finite sequences.",
+          "correspondence": "The source denies arbitrary precision. A missed positive tolerance gives a weak positive lower bound, and half any positive lower bound is an unattainable tolerance. The source and target use the same reachable outputs and distance.",
+          "definitions": "Section Two supplies Gibbs-preserving column-stochastic matrices. Section Three supplies the population vectors. The two-level block is the matrix form from Section Four, and Section Five uses the sum of absolute population differences.",
+          "hypotheses": "Both forms use a finite set with at least three levels, zero ground energy, a common positive finite inverse temperature, and excited Gibbs weights summing to at most one.",
+          "reviewer": "site-review-hK2oxP3JqgCq2m5q0rf7-ubwLnZKGceQkmYyD0FXuBc",
+          "scope": "The original authors isolate this approximation question in Section Five and give its negative answer there. The frozen proposition states the existence of a positive separation for that fixed transition.",
+          "source_statement": "Section Five opens by asking about every positive tolerance for the two states fixed in Section Three. It answers with a neighborhood of the target excluded from all reachable outputs."
+        },
+        "dependencies": "The proposition uses Mathlib for finite sums, real exponentiation, matrix-vector multiplication and convex hulls. The paper locates the definitions in Sections Two through Four and the separation argument in Section Five.",
+        "domains": "The energy levels are a finite zero-based set. Energies, inverse temperature, matrix entries, population coordinates, mixture coefficients and distances are real.",
+        "evidence": {
+          "audit_sha256": "4ab0cbfee874b7904733143fc0b46ffa3ef4984930f51c2a70f9858192bb0d5c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f09683eaf57cf92f25c56c27fcbac6a5472a35a40a4aa386621c9cec7fb5a80d"
+        },
+        "nonvacuity": "Three levels with both excited Gibbs weights equal to one half meet the hypotheses. The empty sequence gives a reachable point, so the quantified convex hull is nonempty.",
+        "preparer": "site-publication-7ad57c2ce995ae9c8be0481b6f9ec14376e5847e",
+        "reviewer": "site-review-hK2oxP3JqgCq2m5q0rf7-ubwLnZKGceQkmYyD0FXuBc",
+        "source_sha256": "bac2b472d0e6de1c947a8f566d15755201606048108f7f9345d7b6e9e39e7774",
+        "target_digest": "4bda9b5de7c64a1a5ac9b456bf89a586e83dfa5b51499b26703f248f18f8041f"
+      },
       "source": {
         "authors": [
           "Paweł Mazurek",
@@ -35,7 +59,7 @@
         "revision": "7ad57c2ce995ae9c8be0481b6f9ec14376e5847e",
         "sha256": "bac2b472d0e6de1c947a8f566d15755201606048108f7f9345d7b6e9e39e7774"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4bda9b5de7c64a1a5ac9b456bf89a586e83dfa5b51499b26703f248f18f8041f"
     }
   }
